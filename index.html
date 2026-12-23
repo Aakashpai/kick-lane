@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1a1b2e">
+  <meta name="description" content="Kick Lane: a motorbike brawl at 240 km/h. Punch, kick and outrun seven rivals, then send your ghost to a friend.">
+  <meta property="og:title" content="Kick Lane">
+  <meta property="og:description" content="A motorbike brawl at 240 km/h. Seven rivals. Can you beat my ghost?">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="%VITE_SITE_URL%/">
+  <meta property="og:image" content="%VITE_SITE_URL%/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Kick Lane</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1b2e'/%3E%3Ccircle cx='16' cy='18' r='9' fill='%23e2452f'/%3E%3Cpath d='M6 26 26 4' stroke='%23f4e9d0' stroke-width='4'/%3E%3C/svg%3E">
+</head>
+<body>
+  <canvas id="c" aria-label="Kick Lane race view"></canvas>
+  <div id="grain"></div>
+  <div id="flash"></div>
+  <div id="labels"></div>
+
+  <div id="hud" hidden>
+    <div class="tl"><div id="pos" class="plate"><b>8</b><i>/8</i></div><div id="kos" class="chip">KO 0</div></div>
+    <div class="tc">
+      <div id="prog"><i class="z" style="left:25%"></i><i class="z" style="left:50%"></i><i class="z" style="left:75%"></i></div>
+      <div id="foe" hidden><span></span><div class="bar"><i></i></div></div>
+    </div>
+    <div class="tr"><div id="time" class="plate">0:00.00</div><div id="best" class="chip"></div></div>
+    <div class="bl">
+      <div class="meter"><label>GRIT</label><div class="bar"><i id="stam"></i></div></div>
+      <div class="meter"><label>BOOST</label><div class="bar boost"><i id="boost"></i></div></div>
+      <div id="iron" class="chip" hidden></div>
+    </div>
+    <div class="br"><div id="speed"><b>0</b><i>KM/H</i></div></div>
+    <div id="toast"></div>
+    <div id="zone"></div>
+    <div id="count"></div>
+    <div class="top-btns"><button id="btn-pause" aria-label="Pause">II</button><button id="btn-mute" aria-label="Mute">♪</button></div>
+  </div>
+
+  <div id="touch" hidden>
+    <div class="pad"><button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button></div>
+    <div class="pad right"><button data-k="brake" class="sm">BRAKE</button><button data-k="boost" class="sm hot">BOOST</button><button data-k="hit" class="big">HIT</button></div>
+  </div>
+
+  <section id="title" class="screen">
+    <h1>KICK <br>LANE</h1>
+    <p class="tag">Seven rivals. Two fists. One lane too few.</p>
+    <div id="dare" class="card" hidden></div>
+    <label class="name">RIDER <input id="name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Rider"></label>
+    <button id="go" class="cta">RACE <small>ENTER</small></button>
+    <div class="row"><button id="heat" class="ghost"></button><div id="title-best" class="chip" hidden></div></div>
+    <dl class="keys">
+      <dt>↑ ↓ ← →</dt><dd>ride <span>(or WASD)</span></dd>
+      <dt>Q / E</dt><dd>hit left / right <span>(or Z / C)</span></dd>
+      <dt>SPACE</dt><dd>boost <span>charge it in the oncoming lane</span></dd>
+      <dt>P · M · R</dt><dd>pause · mute · restart</dd>
+    </dl>
+  </section>
+
+  <section id="pause" class="screen" hidden>
+    <h2>PAUSED</h2>
+    <button id="resume" class="cta">RESUME <small>P</small></button>
+    <button id="quit" class="ghost">QUIT TO TITLE</button>
+  </section>
+
+  <section id="results" class="screen" hidden>
+    <div class="res-head"><div id="res-pos"></div><div><div id="res-time"></div><div id="res-note"></div></div></div>
+    <ol id="res-list"></ol>
+    <div class="res-btns">
+      <button id="again" class="cta">RACE AGAIN <small>R</small></button>
+      <button id="copy" class="ghost">COPY CHALLENGE LINK</button>
+      <a id="post" class="ghost" target="_blank" rel="noopener noreferrer">POST ON X</a>
+      <button id="card" class="ghost">SAVE RESULT CARD</button>
+    </div>
+    <input id="link" readonly aria-label="Challenge link">
+  </section>
+
+  <div id="nogl" class="screen" hidden>
+    <h2>NO 3D HERE</h2>
+    <p>Kick Lane needs WebGL and this browser would not start it. Try turning on hardware acceleration, or open the page in a recent Chrome, Firefox, Edge or Safari.</p>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
